@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santanu Dolai — AI Growth Expert & Business Automation Consultant</title>
+<meta name="description" content="Santanu Dolai helps local and small businesses grow using AI automation, AI calling agents, lead generation systems, and high-converting websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #060609;
+    --surface: #0c0c12;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --cyan: #00e5ff;
+    --cyan-dim: rgba(0,229,255,0.12);
+    --cyan-glow: rgba(0,229,255,0.3);
+    --white: #f0f0f5;
+    --muted: rgba(240,240,245,0.5);
+    --dimmer: rgba(240,240,245,0.25);
+    --gold: #c9a84c;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--cyan); color: #000; }
+  a { color: inherit; text-decoration: none; }
+
+  /* GRID OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 70px;
+    background: rgba(6,6,9,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: all .3s;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    background: var(--cyan);
+    color: #000 !important;
+    padding: 9px 22px;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    letter-spacing: .5px !important;
+    transition: box-shadow .2s, transform .2s !important;
+  }
+  .nav-cta:hover { box-shadow: 0 0 24px var(--cyan-glow); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--white); display: block; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 140px 48px 80px;
+    overflow: hidden;
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-orb-1 {
+    width: 600px; height: 600px;
+    top: -100px; right: -200px;
+    background: radial-gradient(circle, rgba(0,229,255,0.12) 0%, transparent 70%);
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero-orb-2 {
+    width: 400px; height: 400px;
+    bottom: 0; left: -100px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    animation: float 10s ease-in-out infinite reverse;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-30px)} }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cyan-dim);
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1.5px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 36px;
+    animation: fadeUp .8s ease forwards;
+    opacity: 0;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 9vw, 110px);
+    line-height: .95;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp .8s ease .15s forwards;
+  }
+  .hero h1 .line-cyan { color: var(--cyan); }
+  .hero h1 .line-dim { color: var(--muted); }
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--muted);
+    max-width: 580px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp .8s ease .3s forwards;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp .8s ease .45s forwards;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cyan);
+    color: #000;
+    padding: 16px 32px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: .5px;
+    cursor: pointer;
+    border: none;
+    transition: box-shadow .25s, transform .2s;
+  }
+  .btn-primary:hover { box-shadow: 0 0 40px var(--cyan-glow); transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--white);
+    padding: 16px 32px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-secondary:hover { border-color: var(--cyan); background: var(--cyan-dim); }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s .9s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--cyan), transparent);
+    animation: scrollAnim 2s infinite;
+  }
+  @keyframes scrollAnim { 0%{opacity:0;transform:scaleY(0);transform-origin:top} 50%{opacity:1} 100%{opacity:0;transform:scaleY(1);transform-origin:top} }
+  .scroll-text { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--dimmer); text-transform: uppercase; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  /* STATS */
+  .stats {
+    position: relative;
+    z-index: 1;
+    padding: 80px 48px;
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+    background: var(--surface);
+  }
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 48px;
+    text-align: center;
+  }
+  .stat-item { opacity: 0; transition: opacity .6s, transform .6s; transform: translateY(20px); }
+  .stat-item.visible { opacity: 1; transform: translateY(0); }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--cyan);
+    letter-spacing: 2px;
+  }
+  .stat-label {
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* SECTION BASE */
+  section { position: relative; z-index: 1; }
+  .section-pad { padding: 120px 48px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-tag::before { content:''; width: 32px; height: 1px; background: var(--cyan); }
+  .section-h {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+  .section-sub {
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 64px;
+  }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--glass-border);
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: border-color .3s, background .3s;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--cyan-dim), transparent);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .service-card:hover { border-color: rgba(0,229,255,0.35); }
+  .service-card:hover::after { opacity: 1; }
+  .service-icon {
+    width: 52px; height: 52px;
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    background: var(--cyan-dim);
+  }
+  .service-icon svg { width: 24px; height: 24px; stroke: var(--cyan); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .service-num {
+    position: absolute;
+    top: 24px; right: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--dimmer);
+    letter-spacing: 1px;
+  }
+  .service-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .service-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cyan);
+    margin-top: 24px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: .5px;
+    transition: gap .2s;
+  }
+  .service-card:hover .service-link { gap: 14px; }
+
+  /* ABOUT */
+  .about-section { background: var(--surface); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-frame {
+    aspect-ratio: 4/5;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: var(--dimmer);
+  }
+  .about-img-placeholder svg { width: 64px; height: 64px; stroke: var(--cyan-glow); fill: none; stroke-width: 1; }
+  .about-img-placeholder span { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; color: var(--cyan); }
+  .about-frame-deco {
+    position: absolute;
+    top: -12px; right: -12px;
+    width: 100%; height: 100%;
+    border: 1px solid rgba(0,229,255,0.15);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .about-tag {
+    background: var(--cyan-dim);
+    border: 1px solid rgba(0,229,255,0.2);
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+  }
+  .about-text {
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .about-highlight {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* PROCESS */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+    margin-top: 24px;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  }
+  .process-step {
+    padding: 0 24px 48px;
+    text-align: center;
+  }
+  .step-circle {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,229,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    background: var(--surface);
+    position: relative;
+    z-index: 1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    color: var(--cyan);
+    transition: background .3s, box-shadow .3s;
+  }
+  .process-step:hover .step-circle {
+    background: var(--cyan-dim);
+    box-shadow: 0 0 24px var(--cyan-glow);
+  }
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+  .step-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* PORTFOLIO */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .portfolio-card {
+    background: var(--surface);
+    border: 1px solid var(--glass-border);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .3s;
+  }
+  .portfolio-card:hover { border-color: rgba(0,229,255,0.3); }
+  .portfolio-card:first-child {
+    grid-column: span 2;
+  }
+  .portfolio-metric {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--cyan);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .portfolio-metric-sub {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .portfolio-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .portfolio-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .portfolio-tag {
+    display: inline-block;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--dimmer);
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-top: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--surface); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .testimonial-card {
+    background: var(--black);
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    padding: 36px;
+    position: relative;
+    transition: border-color .3s, transform .3s;
+  }
+  .testimonial-card:hover { border-color: rgba(0,229,255,0.25); transform: translateY(-4px); }
+  .quote-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: .7;
+    color: var(--cyan);
+    opacity: .3;
+    margin-bottom: 16px;
+  }
+  .testimonial-text {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--cyan-dim);
+    border: 1px solid rgba(0,229,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cyan);
+  }
+  .author-name { font-weight: 600; font-size: 15px; }
+  .author-role { font-size: 13px; color: var(--muted); }
+  .stars { color: var(--gold); font-size: 13px; letter-spacing: 2px; margin-bottom: 16px; }
+
+  /* CONTENT CREATOR */
+  .creator-section {
+    background: linear-gradient(135deg, rgba(0,229,255,0.04) 0%, transparent 50%, rgba(201,168,76,0.04) 100%);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .creator-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .creator-platforms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .platform-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 24px;
+    transition: border-color .2s, background .2s;
+    cursor: pointer;
+  }
+  .platform-card:hover { border-color: rgba(0,229,255,0.3); background: var(--cyan-dim); }
+  .platform-icon { font-size: 28px; margin-bottom: 10px; }
+  .platform-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+  .platform-sub { font-size: 13px; color: var(--muted); }
+  .creator-about {
+    font-size: 32px;
+    font-family: 'Bebas Neue', sans-serif;
+    line-height: 1.1;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+  .creator-desc { font-size: 17px; color: var(--muted); line-height: 1.8; margin-bottom: 20px; }
+
+  /* CTA SECTION */
+  .cta-section {
+    text-align: center;
+    padding: 140px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .cta-section .section-h { margin: 0 auto 20px; }
+  .cta-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .cta-note {
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--dimmer);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* FAQ */
+  .faq-section { background: var(--surface); }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .faq-item {
+    background: var(--black);
+    border: 1px solid var(--glass-border);
+    padding: 32px 36px;
+    cursor: pointer;
+    transition: border-color .2s;
+  }
+  .faq-item:hover { border-color: rgba(0,229,255,0.25); }
+  .faq-q {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .faq-q svg { flex-shrink: 0; stroke: var(--cyan); width: 18px; height: 18px; fill: none; stroke-width: 2; stroke-linecap: round; margin-top: 2px; }
+  .faq-a { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--glass-border);
+    padding: 80px 48px 48px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .footer-brand .nav-logo { font-size: 28px; margin-bottom: 16px; display: block; }
+  .footer-brand p { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 280px; }
+  .footer-socials { display: flex; gap: 14px; margin-top: 24px; }
+  .social-link {
+    width: 40px; height: 40px;
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 16px;
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .social-link:hover { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); }
+  .footer-col h4 {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    margin-bottom: 20px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    transition: color .2s;
+  }
+  .footer-col a:hover { color: var(--cyan); }
+  .footer-form input {
+    width: 100%;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--white);
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    outline: none;
+    font-family: 'Outfit', sans-serif;
+    transition: border-color .2s;
+  }
+  .footer-form input:focus { border-color: var(--cyan); }
+  .footer-form input::placeholder { color: var(--dimmer); }
+  .footer-submit {
+    width: 100%;
+    background: var(--cyan);
+    color: #000;
+    border: none;
+    padding: 13px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: box-shadow .2s;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: .5px;
+  }
+  .footer-submit:hover { box-shadow: 0 0 20px var(--cyan-glow); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 36px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--dimmer);
+  }
+
+  /* TOOLS LOGOS */
+  .tools-section { padding: 60px 48px; }
+  .tools-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .tools-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dimmer);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 28px;
+  }
+  .tools-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .tool-pill {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: .5px;
+    transition: border-color .2s, color .2s;
+  }
+  .tool-pill:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* WHATSAPP STICKY */
+  .wa-btn {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    background: #25D366;
+    color: white;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+    z-index: 99;
+    transition: transform .2s, box-shadow .2s;
+    font-size: 28px;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .wa-btn:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.5); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero { padding: 120px 24px 80px; }
+    .section-pad { padding: 80px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-visual { display: none; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-card:first-child { grid-column: span 1; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .creator-inner { grid-template-columns: 1fr; gap: 40px; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .stats { padding: 60px 24px; }
+    .tools-section { padding: 40px 24px; }
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 52px; }
+    .process-steps { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .creator-platforms { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">SD<span>.</span></a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#process">Process</a>
+    <a href="#portfolio">Work</a>
+    <a href="#testimonials">Clients</a>
+    <a href="#contact" class="nav-cta">Book a Call</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Available for new projects</div>
+    <h1>
+      <span class="line-dim">I help</span><br>
+      <span class="line-cyan">Small Businesses</span><br>
+      <span>Scale With AI.</span>
+    </h1>
+    <p class="hero-sub">
+      Santanu Dolai builds AI automation systems, AI calling agents, lead generation funnels, and high-converting websites — so your business grows faster with less effort.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">
+        Book Free Strategy Call
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#services" class="btn-secondary">
+        Explore Services
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num" data-target="50">0</div>
+      <div class="stat-label">Businesses Helped</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.1s">
+      <div class="stat-num" data-target="3">0</div>
+      <div class="stat-label">× More Leads Generated</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.2s">
+      <div class="stat-num" data-target="80">0</div>
+      <div class="stat-label">% Faster Response Time</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.3s">
+      <div class="stat-num" data-target="100">0</div>
+      <div class="stat-label">% Growth Focused</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<div class="tools-section">
+  <div class="tools-inner">
+    <p class="tools-label">Powered by industry-leading tools</p>
+    <div class="tools-logos">
+      <span class="tool-pill">OpenAI</span>
+      <span class="tool-pill">Anthropic Claude</span>
+      <span class="tool-pill">Make.com</span>
+      <span class="tool-pill">Zapier</span>
+      <span class="tool-pill">GoHighLevel</span>
+      <span class="tool-pill">Retell AI</span>
+      <span class="tool-pill">Vapi</span>
+      <span class="tool-pill">n8n</span>
+      <span class="tool-pill">Webflow</span>
+      <span class="tool-pill">Meta Ads</span>
+      <span class="tool-pill">Google Ads</span>
+      <span class="tool-pill">Notion AI</span>
+      <span class="tool-pill">Airtable</span>
+      <span class="tool-pill">Framer</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section-pad" id="services">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">What I Build</div>
+      <h2 class="section-h">AI-Powered Services<br>That Actually Work</h2>
+      <p class="section-sub">Every service is designed with one goal — to generate more customers, save your time, and scale your business.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <span class="service-num">01</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a8 8 0 0 1 8 8c0 3-1.5 5.5-4 7v2H8v-2c-2.5-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/><path d="M12 2v2"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="service-title">AI Automation Systems</div>
+        <p class="service-desc">Automate repetitive tasks, customer follow-ups, lead nurturing, and entire workflows using custom AI-powered systems that run 24/7 — so you focus on growth, not grunt work.</p>
+        <a href="#contact" class="service-link">Automate My Business →</a>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:.1s">
+        <span class="service-num">02</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.49 5.49l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+        </div>
+        <div class="service-title">AI Calling Agents</div>
+        <p class="service-desc">Deploy intelligent AI voice agents that answer inbound calls, qualify leads, book appointments, and handle customer inquiries — improving response time without hiring more staff.</p>
+        <a href="#contact" class="service-link">Deploy My AI Agent →</a>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:.2s">
+        <span class="service-num">03</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="service-title">Lead Generation Systems</div>
+        <p class="service-desc">Get more qualified leads using smart funnels, targeted ads, cold outreach systems, and AI-powered marketing campaigns built specifically for your business type and local market.</p>
+        <a href="#contact" class="service-link">Generate More Leads →</a>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:.1s">
+        <span class="service-num">04</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        </div>
+        <div class="service-title">Website Development</div>
+        <p class="service-desc">Build modern, high-converting websites designed for trust, speed, and local business growth — with SEO optimization, lead capture forms, and mobile-first design built in.</p>
+        <a href="#contact" class="service-link">Build My Website →</a>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:.2s">
+        <span class="service-num">05</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        </div>
+        <div class="service-title">Marketing & Growth Strategy</div>
+        <p class="service-desc">Scale with proven digital marketing, content strategy, personal branding, and AI-powered positioning systems designed to make your business the obvious choice in your market.</p>
+        <a href="#contact" class="service-link">Scale My Business →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section-pad about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div style="position: relative;">
+          <div class="about-img-frame">
+            <div class="about-img-placeholder">
+              <svg viewBox="0 0 64 64"><circle cx="32" cy="20" r="14" stroke-width="1.5"/><path d="M6 58c0-14.36 11.64-26 26-26s26 11.64 26 26" stroke-width="1.5"/></svg>
+              <span>Your Photo Here</span>
+            </div>
+          </div>
+          <div class="about-frame-deco"></div>
+          <div style="position: absolute; bottom: -20px; left: -20px; background: var(--surface); border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 4px;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--dimmer); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Status</div>
+            <div style="font-size:14px; font-weight:600; color:var(--cyan); display:flex; align-items:center; gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--cyan);display:inline-block;box-shadow:0 0 8px var(--cyan)"></span>Taking on new clients</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="section-tag">About Santanu</div>
+        <h2 class="section-h">Built for Business.<br>Obsessed with Growth.</h2>
+        <div class="about-tags">
+          <span class="about-tag">AI Consultant</span>
+          <span class="about-tag">Entrepreneur</span>
+          <span class="about-tag">Content Creator</span>
+          <span class="about-tag">Growth Strategist</span>
+        </div>
+        <p class="about-text">
+          I'm <span class="about-highlight">Santanu Dolai</span> — an AI consultant, entrepreneur, and content creator on a mission to make AI accessible for every local and small business in India and beyond.
+        </p>
+        <p class="about-text">
+          I've spent years studying how businesses grow — and the ones that scale fastest are the ones that <span class="about-highlight">automate the right things, generate leads systematically, and position themselves with clarity</span>. I build those systems.
+        </p>
+        <p class="about-text">
+          My background spans content creation, digital marketing, web development, and AI implementation. I work at the intersection of all four — so every solution I build is not just technically smart, but <span class="about-highlight">commercially effective</span>.
+        </p>
+        <div style="margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="#contact" class="btn-primary">Work With Me</a>
+          <a href="#content" class="btn-secondary">See My Content</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section-pad" id="process">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom: 72px;">
+      <div class="section-tag" style="justify-content: center;">How It Works</div>
+      <h2 class="section-h">From Zero to Scaled<br>in 4 Steps</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-circle">01</div>
+        <div class="step-title">Audit</div>
+        <p class="step-desc">We deep-dive into your business — current systems, bottlenecks, missed opportunities, and growth gaps. No fluff, just clarity.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.15s">
+        <div class="step-circle">02</div>
+        <div class="step-title">Strategy</div>
+        <p class="step-desc">I build a custom AI-powered growth roadmap for your specific business — from automation to lead gen to conversion optimization.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.3s">
+        <div class="step-circle">03</div>
+        <div class="step-title">Build</div>
+        <p class="step-desc">We execute — websites go live, AI agents get deployed, automation flows run, and lead systems start working in your market.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.45s">
+        <div class="step-circle">04</div>
+        <div class="step-title">Scale</div>
+        <p class="step-desc">With systems running, we optimize, expand, and double down on what works — turning good results into predictable, compounding growth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section-pad" id="portfolio" style="background: var(--surface);">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Results & Case Studies</div>
+      <h2 class="section-h">Real Businesses.<br>Real Results.</h2>
+      <p class="section-sub">Systems built, leads generated, and growth delivered for businesses across sectors.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-card reveal">
+        <div class="portfolio-metric">340%</div>
+        <div class="portfolio-metric-sub">Increase in Lead Volume</div>
+        <div class="portfolio-title">Dental Clinic — Bengaluru</div>
+        <p class="portfolio-desc">Built a full AI automation system with AI calling agent, lead capture landing page, and automated follow-up sequences. The clinic went from 5 monthly enquiries to 22 — in 6 weeks.</p>
+        <span class="portfolio-tag">AI Calling + Lead Gen + Automation</span>
+      </div>
+      <div class="portfolio-card reveal" style="transition-delay:.1s">
+        <div class="portfolio-metric">4.2×</div>
+        <div class="portfolio-metric-sub">More Appointments Booked</div>
+        <div class="portfolio-title">Beauty Salon Chain</div>
+        <p class="portfolio-desc">Deployed an AI voice agent to handle inbound enquiries and book slots automatically — freeing up staff time while capturing every lead.</p>
+        <span class="portfolio-tag">AI Agent + CRM</span>
+      </div>
+      <div class="portfolio-card reveal" style="transition-delay:.1s">
+        <div class="portfolio-metric">90%</div>
+        <div class="portfolio-metric-sub">Drop in Response Time</div>
+        <div class="portfolio-title">Real Estate Agency</div>
+        <p class="portfolio-desc">Implemented a full lead nurturing automation workflow. Prospects now get instant follow-ups, property details, and appointment links — without any manual intervention.</p>
+        <span class="portfolio-tag">CRM Automation + Workflow</span>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-metric">₹8L+</div>
+        <div class="portfolio-metric-sub">Revenue Attributed to Systems</div>
+        <div class="portfolio-title">Fitness & Coaching Brand</div>
+        <p class="portfolio-desc">Built a lead funnel, website, and email automation system that generated consistent inbound leads and scaled monthly revenue through a repeatable digital system.</p>
+        <span class="portfolio-tag">Website + Funnel + Email</span>
+      </div>
+      <div class="portfolio-card reveal" style="transition-delay:.1s">
+        <div class="portfolio-metric">18×</div>
+        <div class="portfolio-metric-sub">ROI on Ad Spend</div>
+        <div class="portfolio-title">Restaurant Group — Hyderabad</div>
+        <p class="portfolio-desc">Ran targeted Meta ad campaigns with AI-optimized creatives and a high-converting landing page. Turned ₹40K ad spend into ₹7.2L in new customer orders and reservations.</p>
+        <span class="portfolio-tag">Paid Ads + Landing Page</span>
+      </div>
+      <div class="portfolio-card reveal" style="transition-delay:.2s">
+        <div class="portfolio-metric">2 hrs</div>
+        <div class="portfolio-metric-sub">Daily Time Saved</div>
+        <div class="portfolio-title">Consulting Business</div>
+        <p class="portfolio-desc">Built an automated lead intake, qualification, and booking system. Client now spends 2 fewer hours daily on admin — fully focused on client delivery.</p>
+        <span class="portfolio-tag">Automation + Calendly + AI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-pad testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom: 64px;">
+      <div class="section-tag" style="justify-content:center;">What Clients Say</div>
+      <h2 class="section-h">Trusted by Growing<br>Business Owners</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">Santanu built us an AI calling agent that has completely transformed how we handle new patient enquiries. We're booking 3-4x more appointments — and our staff doesn't have to manage calls anymore. Genuinely impressive.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">DR</div>
+          <div>
+            <div class="author-name">Dr. Ravi Menon</div>
+            <div class="author-role">Dental Clinic Owner, Bengaluru</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal" style="transition-delay:.1s">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">I came to Santanu needing a website. I left with a complete lead generation machine — website, funnels, automation, the works. My salon bookings went up significantly within the first month. He knows what he's doing.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PK</div>
+          <div>
+            <div class="author-name">Priya Kulkarni</div>
+            <div class="author-role">Salon Owner, Pune</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal" style="transition-delay:.2s">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">The automation system Santanu built saves me 2 hours every single day. My follow-ups go out automatically, leads get qualified, and my calendar fills itself. As a one-person consultancy, this has been a game-changer.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AS</div>
+          <div>
+            <div class="author-name">Arjun Sharma</div>
+            <div class="author-role">Business Consultant, Mumbai</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal" style="transition-delay:.1s">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">Very impressed with the website and the Instagram strategy. Santanu clearly understands both the technical and marketing sides. Our online visibility has grown massively since we started working together.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">NK</div>
+          <div>
+            <div class="author-name">Neha Kapoor</div>
+            <div class="author-role">Fitness Coach, Delhi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal" style="transition-delay:.2s">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">Santanu helped us set up a complete lead gen system for our restaurant — Meta ads, landing page, and an automated WhatsApp follow-up flow. The ROI has been unreal. We'll definitely keep working with him.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SM</div>
+          <div>
+            <div class="author-name">Suresh Mehta</div>
+            <div class="author-role">Restaurant Owner, Hyderabad</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal" style="transition-delay:.3s">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">What I appreciated most is that Santanu explains AI in plain English — no tech jargon, no confusion. He built something I can actually use and understand. My real estate leads have tripled. Highly recommend.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">VR</div>
+          <div>
+            <div class="author-name">Vikram Reddy</div>
+            <div class="author-role">Real Estate Agent, Bangalore</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT CREATOR -->
+<section class="section-pad creator-section" id="content">
+  <div class="container">
+    <div class="creator-inner">
+      <div class="reveal">
+        <div class="section-tag">Content & Community</div>
+        <div class="creator-about">Sharing the Playbook I Use With My Clients</div>
+        <p class="creator-desc">Beyond client work, I create educational content on AI tools, business automation, marketing strategy, and personal brand building — so entrepreneurs can start implementing before they even hire me.</p>
+        <p class="creator-desc">Think of it as the inside track on AI-powered business growth, shared weekly on Instagram and YouTube.</p>
+        <div class="creator-platforms">
+          <div class="platform-card">
+            <div class="platform-icon">📸</div>
+            <div class="platform-name">Instagram</div>
+            <div class="platform-sub">AI tools, business tips & behind the scenes</div>
+          </div>
+          <div class="platform-card">
+            <div class="platform-icon">▶️</div>
+            <div class="platform-name">YouTube</div>
+            <div class="platform-sub">Tutorials, deep-dives & case studies</div>
+          </div>
+          <div class="platform-card">
+            <div class="platform-icon">💼</div>
+            <div class="platform-name">LinkedIn</div>
+            <div class="platform-sub">Strategy, insights & entrepreneurship</div>
+          </div>
+          <div class="platform-card">
+            <div class="platform-icon">🐦</div>
+            <div class="platform-name">Twitter/X</div>
+            <div class="platform-sub">Quick AI wins, threads & hot takes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.15s">
+        <div style="background: var(--glass); border: 1px solid var(--glass-border); border-radius: 8px; padding: 40px; position: relative; overflow: hidden;">
+          <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,var(--cyan-dim),transparent);pointer-events:none;"></div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--dimmer); margin-bottom:28px;">Content Themes</div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:center;gap:16px; border-bottom: 1px solid var(--glass-border); padding-bottom:16px;">
+              <div style="width:40px;height:40px;border-radius:8px;background:var(--cyan-dim);border:1px solid rgba(0,229,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;">🤖</div>
+              <div>
+                <div style="font-weight:600;font-size:15px;margin-bottom:3px;">AI Tools & Tutorials</div>
+                <div style="font-size:13px;color:var(--muted);">Step-by-step breakdowns of tools that save hours</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px; border-bottom: 1px solid var(--glass-border); padding-bottom:16px;">
+              <div style="width:40px;height:40px;border-radius:8px;background:var(--cyan-dim);border:1px solid rgba(0,229,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;">📈</div>
+              <div>
+                <div style="font-weight:600;font-size:15px;margin-bottom:3px;">Business Growth Systems</div>
+                <div style="font-size:13px;color:var(--muted);">Frameworks to scale without working more hours</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px; border-bottom: 1px solid var(--glass-border); padding-bottom:16px;">
+              <div style="width:40px;height:40px;border-radius:8px;background:var(--cyan-dim);border:1px solid rgba(0,229,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;">🎯</div>
+              <div>
+                <div style="font-weight:600;font-size:15px;margin-bottom:3px;">Marketing & Lead Gen</div>
+                <div style="font-size:13px;color:var(--muted);">Tactics that generate real revenue, not just reach</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div style="width:40px;height:40px;border-radius:8px;background:var(--cyan-dim);border:1px solid rgba(0,229,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;">🔥</div>
+              <div>
+                <div style="font-weight:600;font-size:15px;margin-bottom:3px;">Personal Brand Building</div>
+                <div style="font-size:13px;color:var(--muted);">Building authority and attracting inbound opportunities</div>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="btn-primary" style="margin-top: 32px; width: 100%; justify-content: center;">Follow My Journey</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="reveal">
+      <div class="section-tag" style="justify-content:center;">Limited Spots Available</div>
+      <h2 class="section-h">Ready to Scale Your<br>Business With AI?</h2>
+      <p class="cta-sub">Let's build the system your business deserves — more leads, automated follow-ups, and a website that converts. No tech knowledge required.</p>
+      <div class="cta-btns">
+        <a href="#contact" class="btn-primary" style="font-size: 16px; padding: 18px 40px;">
+          Book Free Consultation
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://wa.me/919999999999" target="_blank" class="btn-secondary" style="font-size: 16px; padding: 18px 40px;">
+          💬 WhatsApp Me Now
+        </a>
+      </div>
+      <p class="cta-note">Free 30-min strategy call · No commitment · Spots fill fast</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-pad faq-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom: 64px;">
+      <div class="section-tag" style="justify-content:center;">Questions</div>
+      <h2 class="section-h">Frequently Asked<br>Questions</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <div class="faq-q">
+          Do I need to be tech-savvy to use AI systems?
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <p class="faq-a">Not at all. I design every system to be simple for the business owner to manage and understand. My job is to handle the technical complexity so you don't have to.</p>
+      </div>
+      <div class="faq-item reveal" style="transition-delay:.1s">
+        <div class="faq-q">
+          How long does it take to see results?
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <p class="faq-a">Most clients see measurable improvements — more leads, faster response times, saved hours — within the first 2–4 weeks after we go live with their systems.</p>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">
+          What types of businesses do you work with?
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <p class="faq-a">I work with clinics, salons, gyms, real estate agencies, restaurants, coaches, consultants, and any service-based small business that wants to grow using digital systems.</p>
+      </div>
+      <div class="faq-item reveal" style="transition-delay:.1s">
+        <div class="faq-q">
+          What does the free strategy call include?
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <p class="faq-a">We discuss your business goals, current challenges, and where AI and automation can make the biggest impact. You'll leave with clarity on what to build — whether or not you hire me.</p>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">
+          Do you offer ongoing support after delivery?
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <p class="faq-a">Yes. All projects include a handoff session and documentation. I also offer monthly retainer support packages for businesses that want ongoing optimization and management.</p>
+      </div>
+      <div class="faq-item reveal" style="transition-delay:.1s">
+        <div class="faq-q">
+          What is your pricing model?
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <p class="faq-a">Every engagement is scoped based on your specific needs. Pricing is discussed on the strategy call. There are no hidden fees — everything is agreed upfront before we start work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand reveal">
+      <span class="nav-logo">SD<span>.</span></span>
+      <p>AI automation consultant, entrepreneur, and content creator helping small businesses in India and beyond grow using the power of AI and digital systems.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96C1 8.12 1 12 1 12s0 3.88.46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95C23 15.88 23 12 23 12s0-3.88-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Twitter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col reveal" style="transition-delay:.1s">
+      <h4>Services</h4>
+      <a href="#services">AI Automation Systems</a>
+      <a href="#services">AI Calling Agents</a>
+      <a href="#services">Lead Generation</a>
+      <a href="#services">Website Development</a>
+      <a href="#services">Marketing Strategy</a>
+    </div>
+    <div class="footer-col reveal" style="transition-delay:.2s">
+      <h4>Navigate</h4>
+      <a href="#home">Home</a>
+      <a href="#about">About Santanu</a>
+      <a href="#process">How It Works</a>
+      <a href="#portfolio">Case Studies</a>
+      <a href="#content">Content</a>
+    </div>
+    <div class="footer-col reveal" style="transition-delay:.3s">
+      <h4>Book a Free Call</h4>
+      <form class="footer-form" onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="tel" placeholder="WhatsApp Number" required>
+        <input type="text" placeholder="Your Business Type" required>
+        <button type="submit" class="footer-submit">Get Free AI Audit →</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Santanu Dolai. All rights reserved.</span>
+    <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--dimmer); letter-spacing:1px;">THE SHOW PROFESSOR BY SANTANU</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/919999999999" target="_blank" class="wa-btn" title="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.553 4.094 1.522 5.82L0 24l6.335-1.517A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 0 1-4.989-1.367l-.358-.213-3.76.899.952-3.669-.234-.378A9.784 9.784 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+</a>
+
+<script>
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(r => observer.observe(r));
+
+  // COUNTER ANIMATION
+  function animateCounter(el, target, suffix='') {
+    let start = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = Math.floor(start) + suffix;
+    }, 25);
+  }
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = e.target.querySelectorAll('.stat-num');
+        nums.forEach(n => {
+          const t = parseInt(n.dataset.target);
+          const s = n.closest('.stat-item');
+          const label = s.querySelector('.stat-label').textContent;
+          const suffix = label.includes('×') ? '×' : label.includes('%') ? '%' : '+';
+          animateCounter(n, t, t === 100 ? '%' : t === 3 ? '×' : '+');
+        });
+        statsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.stats-inner').forEach(el => statsObserver.observe(el));
+
+  // MOBILE MENU
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    const links = document.querySelector('.nav-links');
+    if (menuOpen) {
+      links.style.display = 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'fixed';
+      links.style.top = '70px';
+      links.style.left = '0';
+      links.style.right = '0';
+      links.style.background = 'rgba(6,6,9,0.97)';
+      links.style.padding = '24px 48px';
+      links.style.gap = '20px';
+      links.style.borderBottom = '1px solid rgba(255,255,255,0.08)';
+      links.style.backdropFilter = 'blur(20px)';
+      links.style.zIndex = '99';
+    } else {
+      links.style.display = '';
+      links.style.position = '';
+    }
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+    menuOpen = false;
+    const links = document.querySelector('.nav-links');
+    links.style.display = '';
+    links.style.position = '';
+  }));
+
+  // NAV SCROLL
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      nav.style.borderBottomColor = 'rgba(0,229,255,0.12)';
+    } else {
+      nav.style.borderBottomColor = 'rgba(255,255,255,0.08)';
+    }
+  });
+
+  // FORM SUBMIT
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.footer-submit');
+    btn.textContent = 'Submitted! ✓';
+    btn.style.background = '#00e5ff';
+    setTimeout(() => { btn.textContent = 'Get Free AI Audit →'; btn.style.background = ''; }, 3000);
+  }
+
+  // TYPED EFFECT hero tagline
+  const typed = document.querySelector('.hero-badge');
+</script>
+</body>
+</html>
